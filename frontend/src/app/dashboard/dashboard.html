@@ -1,0 +1,11 @@
+<h1>Top 10 Tracks</h1>
+<button (click)="fetchChart()">Fetch Latest Chart</button>
+<ul>
+  @for (chart of top10(); track chart.id) {
+    <li>
+      <span>{{ chart.position }}. {{ chart.track.title }} by {{ chart.track.album.artist.name }}</span>
+      <img [ngSrc]="chart.track.album.coverMedium" width="100" height="100" alt="Album cover" />
+      <audio controls [src]="chart.track.preview"></audio>
+    </li>
+  }
+</ul>
